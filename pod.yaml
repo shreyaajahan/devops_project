@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-pod
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx
+      volumeMounts:
+        - name: config-volume
+          mountPath: /usr/share/nginx/html/index.html
+          subPath: index.html
+        - name: config-volume
+          mountPath: /usr/share/nginx/html/config/message.txt
+          subPath: message.txt
+  volumes:
+    - name: config-volume
+      configMap:
+        name: web-config
